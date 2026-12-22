@@ -1,0 +1,165 @@
+{% macro i(name) %}
+<svg class="ico" aria-hidden="true">
+  <use href="/static/assets/icons.svg#{{name}}" />
+</svg>
+{% endmacro %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>CleanData · Cleaning workspace</title>
+    <link rel="icon" href="/static/assets/logo.svg" />
+    <link rel="stylesheet" href="/static/css/styles.css" />
+    <script type="module" src="/static/js/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap between">
+        <div class="flex">
+          <div class="brand">
+            <img src="/static/assets/logo.svg" alt="" />
+            CleanData
+          </div>
+          <div class="crumb optional">/</div>
+          <span class="optional flex">{{i('folder-open')}} Workspace</span>
+        </div>
+        <div class="flex topright">
+          <button id="sample" class="plain">
+            {{i('rotate-ccw')}} Load sample
+          </button>
+          <button class="plain" id="help" aria-label="Guide">
+            {{i('circle-help')}}
+            <span class="optional">Guide</span>
+          </button>
+          <span class="avatar">AH</span>
+        </div>
+      </div>
+    </header>
+    <main>
+      <div class="intro between">
+        <div>
+          <div class="flex">
+            <h1>Cleaning workspace</h1>
+            <span class="badge" id="type">Preview</span>
+          </div>
+          <p>
+            Merge files, standardize columns and review changes before
+            exporting.
+          </p>
+        </div>
+        <div class="tools">
+          <button id="upload">{{i('upload')}} Import files</button>
+          <button id="apply" class="primary" disabled>
+            {{i('check-check')}} Apply &amp; export
+          </button>
+        </div>
+      </div>
+      <input type="file" accept=".xlsx,.csv" id="pick" multiple hidden />
+      <div id="error" role="alert" hidden></div>
+      <div class="layout">
+        <aside class="stack">
+          <section class="card">
+            <div class="between cardhead">
+              <h2>
+                {{i('layers-3')}} Source files
+                <span id="count"></span>
+              </h2>
+              <button class="link" id="mapping">Map columns</button>
+            </div>
+            <div id="sources"></div>
+            <button id="drop">
+              {{i('cloud-upload')}}
+              <span>
+                <strong>Drop files or browse</strong>
+                <small>CSV or XLSX · 5 MB per file</small>
+              </span>
+            </button>
+          </section>
+          <section class="card settings">
+            <div class="cardhead between">
+              <h2>{{i('sliders-horizontal')}} Cleaning rules</h2>
+              <button class="link" id="edit">{{i('pencil')}} Edit</button>
+            </div>
+            <div id="rules"></div>
+            <div class="removals">
+              <label class="check">
+                <input id="duplicates" type="checkbox" />
+                Remove duplicate rows
+              </label>
+              <label class="check">
+                <input id="missing" type="checkbox" />
+                Remove incomplete rows
+              </label>
+              <p id="conditions"></p>
+            </div>
+          </section>
+          <div class="flex note">
+            {{i('shield-check')}} Original files stay untouched.
+          </div>
+        </aside>
+        <div class="stack">
+          <section class="card overview">
+            <div class="between">
+              <h2>Data quality</h2>
+              <span class="mode">{{i('eye')}} Preview mode</span>
+            </div>
+            <div id="metrics"></div>
+            <div id="bar"></div>
+            <div class="legend" id="legend"></div>
+          </section>
+          <section class="card preview">
+            <div class="between cardhead">
+              <h2>Data preview</h2>
+              <div class="seg">
+                <button id="before">Before</button>
+                <button id="after" class="active">After</button>
+              </div>
+            </div>
+            <div class="between filter">
+              <label class="search">
+                {{i('search')}}
+                <input
+                  type="search"
+                  aria-label="Search rows"
+                  placeholder="Search rows…"
+                  id="search"
+                />
+              </label>
+              <div class="flex">
+                {{i('list-filter')}}
+                <select id="filter" aria-label="Filter rows">
+                  <option value="all">All rows</option>
+                  <option value="changed">Changed</option>
+                  <option value="duplicate_of">Duplicates</option>
+                  <option value="missing">Missing values</option>
+                  <option value="issues">Check format</option>
+                  <option value="remove">To remove</option>
+                  <option value="kept">Output only</option>
+                </select>
+              </div>
+            </div>
+            <div class="scroll">
+              <table>
+                <thead id="head"></thead>
+                <tbody id="body"></tbody>
+              </table>
+            </div>
+            <div id="pager" class="between pager"></div>
+            <div class="between decision">
+              <span id="decision" aria-live="polite"></span>
+              <button class="link" id="review">
+                Review changes {{i('arrow-right')}}
+              </button>
+            </div>
+          </section>
+        </div>
+      </div>
+      <div class="bottom between">
+        <span class="flex">{{i('hard-drive')}} Local processing</span>
+        <span id="status"></span>
+      </div>
+    </main>
+    <dialog aria-label="Workspace details"></dialog>
+  </body>
+</html>

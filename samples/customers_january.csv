@@ -1,0 +1,13 @@
+Customer ID,Name,Email,City,Amount,Order date
+C-1041,  SARA AHMED ,sara.ahmed@example.com,Karachi,122.00,2026-01-01
+C-1042,Daniel Cho,DANIEL.CHO@EXAMPLE.COM,Seoul,151.00,2026-01-02
+C-1043,Ayesha Khan,,Lahore,180.00,2026-01-03
+C-1044,  ADAM REED ,adam.reed@example.com,London,209.00,2026-01-04
+C-1045,Maya Chen,maya.chen@example.com,Taipei,238.00,2026-01-05
+C-1041,  SARA AHMED ,sara.ahmed@example.com,Karachi,122.00,2026-01-01
+C-1046,Omar Malik,OMAR.MALIK@EXAMPLE.COM,Islamabad,267.00,2026-01-06
+C-1047,  LINA PARK ,lina.park@example.com,Singapore,296.00,2026-01-07
+C-1048,Sofia Cruz,sofia.cruz@example.com,,325.00,2026-01-08
+C-1049,Zain Ali,zain.ali@example.com,Karachi,354.00,2026-01-09
+C-1050,  NINA SHAH ,NINA.SHAH@EXAMPLE.COM,Seoul,383.00,2026-01-10
+C-1051,Evan Lee,evan.lee@example.com,Lahore,412.00,2026-01-11
